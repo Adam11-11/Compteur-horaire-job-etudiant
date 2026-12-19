@@ -138,9 +138,6 @@ function resetAppStateOnUserChange(previousUid) {
     clearInterval(liveClockInterval);
     liveClockInterval = null;
   }
-  if (typeof pendingExtraAiEntries !== 'undefined') pendingExtraAiEntries = [];
-  if (typeof toggleAiFabMenu === 'function') toggleAiFabMenu(false);
-
   if (typeof teardownSupabaseRealtime === 'function') {
     teardownSupabaseRealtime();
   }

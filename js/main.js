@@ -8,7 +8,6 @@ function bootMainApp() {
   initPhotoViewer();
   initNewFeatures();
   if (typeof initAmbientEffects === 'function') initAmbientEffects();
-  if (typeof initAiAssistant === 'function') initAiAssistant();
 
   document.getElementById('shift-date').value = toYMD(new Date());
   initActivePeriodFromDate(new Date());

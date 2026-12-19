@@ -357,7 +357,7 @@
                 <svg class="px-ico" width="16" height="16" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="3" width="8" height="8" fill="#0d0c10"/><rect x="9" y="4" width="6" height="6" fill="#e5b567"/><rect x="9" y="4" width="6" height="2" fill="#fff2a6"/><rect x="4" y="13" width="16" height="8" fill="#0d0c10"/><rect x="5" y="14" width="14" height="6" fill="#5ab57a"/><rect x="5" y="14" width="14" height="2" fill="#82d99d"/></svg>
                 <span class="settings-menu-item-text">
                   <span>MON PRENOM</span>
-                  <small id="settings-profile-sub" class="settings-menu-sub">Pour PDF &amp; scan IA</small>
+                  <small id="settings-profile-sub" class="settings-menu-sub">Pour fiche PDF</small>
                 </span>
               </button>
               <button type="button" id="settings-vehicle-btn" class="settings-menu-item" role="menuitem" onclick="openVehicleSettingsModal()">
@@ -459,7 +459,7 @@
         <!-- Comparateur « Ce que le patron m'a versé vs Mon Compteur » -->
         <div class="inline-config-panel" id="paycheck-compare-panel">
           <div class="pixel-font" style="font-size: 11px; color: var(--gold-soft); margin-bottom: 8px;">
-            <svg class="px-ico" width="16" height="16" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="2" width="4" height="18" fill="#0d0c10"/><rect x="4" y="5" width="16" height="3" fill="#0d0c10"/><rect x="7" y="19" width="10" height="3" fill="#0d0c10"/><rect x="11" y="3" width="2" height="17" fill="#e5b567"/><rect x="5" y="6" width="14" height="1" fill="#fff2a6"/><rect x="8" y="20" width="8" height="1" fill="#b5823b"/><rect x="2" y="11" width="7" height="3" fill="#0d0c10"/><rect x="15" y="11" width="7" height="3" fill="#0d0c10"/><rect x="3" y="11" width="5" height="2" fill="#f2ece4"/><rect x="16" y="11" width="5" height="2" fill="#f2ece4"/><rect x="5" y="7" width="1" height="4" fill="#c7c1d4"/><rect x="18" y="7" width="1" height="4" fill="#c7c1d4"/></svg> CONTROLE DE PAIE : CE QUE LE PATRON M'A VERSE VS MON COMPTEUR
+            <svg class="px-ico" width="16" height="16" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="10" y="2" width="4" height="18" fill="#0d0c10"/><rect x="4" y="5" width="16" height="3" fill="#0d0c10"/><rect x="7" y="19" width="10" height="3" fill="#0d0c10"/><rect x="11" y="3" width="2" height="17" fill="#e5b567"/><rect x="5" y="6" width="14" height="1" fill="#fff2a6"/><rect x="8" y="20" width="8" height="1" fill="#b5823b"/><rect x="2" y="11" width="7" height="3" fill="#0d0c10"/><rect x="15" y="11" width="7" height="3" fill="#0d0c10"/><rect x="3" y="11" width="5" height="2" fill="#f2ece4"/><rect x="16" y="11" width="5" height="2" fill="#f2ece4"/><rect x="5" y="7" width="1" height="4" fill="#c7c1d4"/><rect x="18" y="7" width="1" height="4" fill="#c7c1d4"/></svg> CONTROLE DE PAIE
           </div>
           <div class="inline-config-row">
             <input type="number" id="paycheck-received-input" min="0" step="0.01" inputmode="decimal"
@@ -497,20 +497,6 @@
           <div
             style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
             <h3 class="pixel-font" style="font-size: 11px; color: var(--gold-soft);">HISTORIQUE PAR PERIODE DE PAIE</h3>
-            <div class="backup-actions-bar">
-              <button type="button" class="pixel-btn btn-secondary" onclick="exportCSV()"
-                aria-label="Exporter toutes les entrées en CSV">
-                ⬇ EXPORT CSV
-              </button>
-              <button type="button" class="pixel-btn btn-secondary" onclick="exportJSON()"
-                aria-label="Télécharger une sauvegarde complète en JSON">
-                <svg class="px-ico" width="16" height="16" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="3" width="16" height="18" fill="#0d0c10"/><rect x="17" y="5" width="4" height="16" fill="#0d0c10"/><rect x="4" y="4" width="15" height="16" fill="#255a8c"/><rect x="4" y="4" width="14" height="3" fill="#4fa4e8"/><rect x="6" y="4" width="10" height="6" fill="#c7c1d4"/><rect x="7" y="4" width="8" height="5" fill="#f2ece4"/><rect x="12" y="5" width="2" height="3" fill="#23212b"/><rect x="6" y="13" width="12" height="7" fill="#f2ece4"/><rect x="8" y="15" width="8" height="1" fill="#6c627a"/><rect x="8" y="17" width="6" height="1" fill="#d94b57"/></svg> SAUVEGARDE JSON
-              </button>
-              <button type="button" class="pixel-btn btn-secondary" onclick="triggerImportJSON()"
-                aria-label="Restaurer une sauvegarde JSON">
-                <svg class="px-ico" width="16" height="16" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="4" width="8" height="4" fill="#0d0c10"/><rect x="2" y="7" width="20" height="13" fill="#0d0c10"/><rect x="4" y="5" width="6" height="3" fill="#b5823b"/><rect x="3" y="8" width="18" height="11" fill="#e5b567"/><rect x="4" y="9" width="16" height="2" fill="#fff2a6"/><rect x="3" y="11" width="18" height="8" fill="#f7dc79"/><rect x="3" y="17" width="18" height="2" fill="#b5823b"/></svg> RESTAURER JSON
-              </button>
-            </div>
           </div>
           <div id="monthly-summary-list" class="monthly-chart-list"></div>
         </div>
@@ -528,9 +514,6 @@
         </button>
 
         <div class="collapsible-body" id="form-collapsible-body">
-          <!-- Bandeau de résultat IA (affiché automatiquement après un scan photo ou une dictée) -->
-        <div id="ai-scan-result-banner" class="ai-result-banner" style="display: none; margin-bottom: 14px;" aria-live="polite"></div>
-
         <form id="shift-form" onsubmit="saveShift(event)">
           <div class="form-grid">
             <div class="input-group">
@@ -782,32 +765,6 @@
     </div>
   </div>
 
-  <!-- FENÊTRE MODALE DE CONFIRMATION IA ("CE QUE L'IA A COMPRIS") -->
-  <div id="ai-confirm-modal" class="ai-confirm-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="ai-confirm-title">
-    <div class="pixel-box ai-confirm-card">
-      <div class="ai-confirm-header">
-        <span class="ai-confirm-badge" id="ai-confirm-source-badge"><svg class="px-ico" width="18" height="18" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="10" height="1" fill="#0d0c10"/><rect x="5" y="2" width="14" height="2" fill="#0d0c10"/><rect x="4" y="4" width="16" height="5" fill="#0d0c10"/><rect x="7" y="2" width="10" height="1" fill="#ffffff"/><rect x="5" y="3" width="14" height="4" fill="#f2ece4"/><rect x="6" y="3" width="3" height="3" fill="#ffffff"/><rect x="10" y="3" width="1" height="4" fill="#d9d2e0"/><rect x="14" y="3" width="1" height="4" fill="#d9d2e0"/><rect x="6" y="7" width="12" height="2" fill="#d94b57"/><rect x="6" y="8" width="12" height="1" fill="#ffe875"/><rect x="6" y="9" width="12" height="7" fill="#0d0c10"/><rect x="7" y="9" width="10" height="6" fill="#f2c29b"/><rect x="8" y="11" width="2" height="2" fill="#0d0c10"/><rect x="14" y="11" width="2" height="2" fill="#0d0c10"/><rect x="9" y="13" width="6" height="1" fill="#4a2c20"/><rect x="5" y="16" width="14" height="7" fill="#0d0c10"/><rect x="6" y="16" width="12" height="6" fill="#f2ece4"/><rect x="9" y="16" width="6" height="2" fill="#d94b57"/><rect x="11" y="17" width="2" height="2" fill="#ffe875"/></svg> ASSISTANT IA</span>
-        <h3 class="pixel-font ai-confirm-title" id="ai-confirm-title">CE QUE L'IA A COMPRIS</h3>
-      </div>
-
-      <div id="ai-confirm-body" class="ai-confirm-body"></div>
-
-      <div class="ai-confirm-actions">
-        <button type="button" class="pixel-btn btn-gold ai-confirm-btn-main" id="ai-confirm-save-btn" onclick="confirmAiModalAndSave()">
-          ✓ CONFIRMER &amp; AJOUTER
-        </button>
-        <div class="ai-confirm-sub-actions">
-          <button type="button" class="pixel-btn btn-secondary" onclick="editAiModalInForm()">
-            ✎ MODIFIER
-          </button>
-          <button type="button" class="pixel-btn btn-danger" onclick="closeAiConfirmModal(true)">
-            ✕ ANNULER
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- FENÊTRE MODALE PARAMÈTRES VÉHICULE PERSONNEL (ESTIMATION ESSENCE) -->
   <div id="vehicle-settings-modal" class="ai-confirm-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="veh-modal-title" onclick="if (event.target === this) closeVehicleSettingsModal()">
     <div class="pixel-box ai-confirm-card vehicle-modal-card">
@@ -866,32 +823,6 @@
     </div>
   </div>
 
-  <!-- BOUTON CIRCULAIRE IA GÉNÉRALISÉ EN BAS À GAUCHE + MENU DÉROULANT -->
-  <div id="ai-fab-wrapper" class="ai-fab-wrapper">
-    <!-- Menu déroulant IA -->
-    <div id="ai-fab-menu" class="ai-fab-menu" role="menu" aria-label="Actions Assistant IA">
-      <div class="ai-fab-menu-header"><svg class="px-ico" width="18" height="18" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="1" width="10" height="1" fill="#0d0c10"/><rect x="5" y="2" width="14" height="2" fill="#0d0c10"/><rect x="4" y="4" width="16" height="5" fill="#0d0c10"/><rect x="7" y="2" width="10" height="1" fill="#ffffff"/><rect x="5" y="3" width="14" height="4" fill="#f2ece4"/><rect x="6" y="3" width="3" height="3" fill="#ffffff"/><rect x="10" y="3" width="1" height="4" fill="#d9d2e0"/><rect x="14" y="3" width="1" height="4" fill="#d9d2e0"/><rect x="6" y="7" width="12" height="2" fill="#d94b57"/><rect x="6" y="8" width="12" height="1" fill="#ffe875"/><rect x="6" y="9" width="12" height="7" fill="#0d0c10"/><rect x="7" y="9" width="10" height="6" fill="#f2c29b"/><rect x="8" y="11" width="2" height="2" fill="#0d0c10"/><rect x="14" y="11" width="2" height="2" fill="#0d0c10"/><rect x="9" y="13" width="6" height="1" fill="#4a2c20"/><rect x="5" y="16" width="14" height="7" fill="#0d0c10"/><rect x="6" y="16" width="12" height="6" fill="#f2ece4"/><rect x="9" y="16" width="6" height="2" fill="#d94b57"/><rect x="11" y="17" width="2" height="2" fill="#ffe875"/></svg> ASSISTANT IA</div>
-      <button type="button" class="ai-fab-menu-item" id="ai-voice-btn" onclick="handleAiMenuVoiceClick()">
-        <span class="ai-item-icon"><svg class="px-ico" width="18" height="18" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="8" y="2" width="8" height="10" fill="#0d0c10"/><rect x="9" y="3" width="6" height="8" fill="#d94b57"/><rect x="10" y="4" width="2" height="4" fill="#eb7c85"/><rect x="10" y="9" width="4" height="2" fill="#8c2a34"/><rect x="5" y="9" width="2" height="5" fill="#f2ece4"/><rect x="17" y="9" width="2" height="5" fill="#f2ece4"/><rect x="7" y="13" width="10" height="2" fill="#c7c1d4"/><rect x="11" y="15" width="2" height="4" fill="#c7c1d4"/><rect x="7" y="19" width="10" height="2" fill="#0d0c10"/><rect x="8" y="19" width="8" height="2" fill="#e5b567"/><rect x="9" y="19" width="3" height="1" fill="#fff2a6"/></svg></span>
-        <span>DICTER AU MICRO</span>
-      </button>
-      <button type="button" class="ai-fab-menu-item" id="ai-scan-photo-btn" onclick="handleAiMenuPhotoClick()">
-        <span class="ai-item-icon"><svg class="px-ico" width="18" height="18" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="4" width="8" height="2" fill="#0d0c10"/><rect x="8" y="5" width="6" height="2" fill="#e5b567"/><rect x="2" y="7" width="20" height="13" fill="#0d0c10"/><rect x="3" y="8" width="18" height="11" fill="#e5b567"/><rect x="4" y="8" width="16" height="2" fill="#fff2a6"/><rect x="17" y="6" width="3" height="2" fill="#d94b57"/><rect x="4" y="10" width="3" height="2" fill="#ffffff"/><rect x="8" y="9" width="8" height="8" fill="#0d0c10"/><rect x="10" y="11" width="4" height="4" fill="#255a8c"/><rect x="10" y="11" width="2" height="2" fill="#80c2f7"/><rect x="10" y="11" width="1" height="1" fill="#ffffff"/></svg></span>
-        <span>ENVOYER UNE PHOTO</span>
-      </button>
-    </div>
-
-    <!-- Bulle d'état flottante pendant l'écoute ou l'analyse IA -->
-    <div id="ai-fab-live-bubble" class="ai-fab-live-bubble" style="display: none;" aria-live="polite"></div>
-
-    <!-- Bouton circulaire principal en bas à gauche -->
-    <button type="button" id="ai-fab-btn" class="ai-fab-btn" onclick="handleAiFabMainClick()" aria-label="Ouvrir l'assistant IA (Voix ou Photo)" aria-expanded="false">
-      <span id="ai-fab-icon"><svg class="px-ico chef-svg" width="38" height="38" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><g class="chef-toque"><rect x="7" y="1" width="10" height="1" fill="#0d0c10"/><rect x="5" y="2" width="14" height="2" fill="#0d0c10"/><rect x="4" y="4" width="16" height="5" fill="#0d0c10"/><rect x="7" y="2" width="10" height="1" fill="#ffffff"/><rect x="5" y="3" width="14" height="4" fill="#f2ece4"/><rect x="6" y="3" width="3" height="3" fill="#ffffff"/><rect x="10" y="3" width="1" height="4" fill="#d9d2e0"/><rect x="14" y="3" width="1" height="4" fill="#d9d2e0"/><rect x="6" y="7" width="12" height="2" fill="#d94b57"/><rect x="6" y="8" width="12" height="1" fill="#ffe875"/></g><rect x="6" y="9" width="12" height="7" fill="#0d0c10"/><rect x="7" y="9" width="10" height="6" fill="#f2c29b"/><rect x="7" y="9" width="10" height="1" fill="#dba074"/><rect x="8" y="10" width="2" height="1" fill="#4a2c20"/><rect x="14" y="10" width="2" height="1" fill="#4a2c20"/><rect x="8" y="11" width="2" height="2" fill="#0d0c10"/><rect x="14" y="11" width="2" height="2" fill="#0d0c10"/><rect x="8" y="11" width="1" height="1" fill="#ffffff"/><rect x="14" y="11" width="1" height="1" fill="#ffffff"/><rect x="7" y="13" width="1" height="1" fill="#eb7c85"/><rect x="16" y="13" width="1" height="1" fill="#eb7c85"/><rect x="11" y="12" width="2" height="1" fill="#e09a73"/><rect x="9" y="13" width="6" height="1" fill="#4a2c20"/><rect x="7" y="14" width="3" height="1" fill="#4a2c20"/><rect x="14" y="14" width="3" height="1" fill="#4a2c20"/><rect x="5" y="16" width="14" height="7" fill="#0d0c10"/><rect x="6" y="16" width="12" height="6" fill="#f2ece4"/><rect x="6" y="16" width="2" height="6" fill="#d9d2e0"/><rect x="16" y="16" width="2" height="6" fill="#d9d2e0"/><rect x="9" y="16" width="6" height="2" fill="#d94b57"/><rect x="11" y="17" width="2" height="2" fill="#ffe875"/><rect x="10" y="19" width="1" height="1" fill="#8d869c"/><rect x="13" y="19" width="1" height="1" fill="#8d869c"/><rect x="10" y="21" width="1" height="1" fill="#8d869c"/><rect x="13" y="21" width="1" height="1" fill="#8d869c"/></svg></span>
-    </button>
-
-    <input type="file" id="ai-sheet-photo-input" accept="image/*" hidden />
-  </div>
-
   <!-- Navigation basse (mobile / tablette) -->
   <nav class="bottom-nav" aria-label="Navigation de l'application">
     <a href="#section-period" data-bottom-view="counter" class="is-active" aria-current="page">PAIE</a>
@@ -917,8 +848,6 @@
   </dialog>
   <!-- Sélecteur de fichier pour les cartes d'historique et l'agenda (PC & mobile) -->
   <input type="file" id="photo-input" accept="image/*" hidden>
-  <!-- Sélecteur de fichier pour la restauration de sauvegarde JSON -->
-  <input type="file" id="json-import-input" accept="application/json,.json" hidden>
 
   <!-- Conteneur de notifications Toasts -->
   <div id="toast-container" aria-live="polite"></div>
@@ -937,14 +866,13 @@
   <script src="js/audio.js"></script>
   <script src="js/utils.js?v=196"></script>
   <script src="js/animations.js?v=193"></script>
-  <script src="js/photos.js?v=198"></script>
+  <script src="js/photos.js?v=202"></script>
   <script src="js/shifts.js?v=197"></script>
   <script src="js/render.js?v=201"></script>
   <script src="js/calendar.js?v=193"></script>
   <script src="js/features.js?v=201"></script>
-  <script src="js/ai.js?v=188"></script>
-  <script src="js/auth.js?v=188"></script>
-  <script src="js/main.js?v=173"></script>
+  <script src="js/auth.js?v=202"></script>
+  <script src="js/main.js?v=202"></script>
 
 </body>
 

@@ -87,17 +87,6 @@ function setFormPhotoFile(file, skipAiAutoScan = false) {
   removeExistingFormPhoto = false;
   playToggleSound(true);
   updateFormPhotoUI();
-
-  // D'une pierre deux coups : si connecté, en ligne et aucun horaire déjà saisi, lire automatiquement la feuille
-  if (!skipAiAutoScan && navigator.onLine && typeof analyzeSheetPhotoWithAI === 'function') {
-    const startVal = document.getElementById('std-start')?.value;
-    const endVal = document.getElementById('std-end')?.value;
-    const delStartVal = document.getElementById('del-start')?.value;
-    const delEndVal = document.getElementById('del-end')?.value;
-    if (!startVal && !endVal && !delStartVal && !delEndVal) {
-      analyzeSheetPhotoWithAI(file);
-    }
-  }
 }
 
 function clearFormPhoto(silent = false) {
