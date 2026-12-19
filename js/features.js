@@ -909,6 +909,174 @@ function printPrintablePaySheet() {
   }, 500);
 }
 
+// --- PIÈCE JOINTE : FICHE DE PAIE OFFICIELLE DU MOIS (PDF OU IMAGE) ---
+let payslipFilesCache = new Map();
+let payslipCacheOwnerId = null;
+let payslipCacheLoaded = false;
+let payslipBusy = false;
+
+function getActivePayslipKey() {
+  return `${activePayYear}-${String(activePayMonth + 1).padStart(2, '0')}`;
+}
+
+async function ensurePayslipCache(forceFetch = false) {
+  const uid = typeof getCurrentAuthUserId === 'function' ? getCurrentAuthUserId() : '';
+  if (!uid) return;
+  if (payslipCacheOwnerId !== uid) {
+    payslipFilesCache = new Map();
+    payslipCacheOwnerId = uid;
+    payslipCacheLoaded = false;
+  }
+  if (payslipCacheLoaded && !forceFetch) return;
+  if (!navigator.onLine || typeof supabaseClient === 'undefined') return;
+
+  try {
+    const { data, error } = await supabaseClient.storage
+      .from(PHOTO_BUCKET)
+      .list(`${uid}/payslips`, { limit: 100 });
+    if (error) return;
+    payslipFilesCache = new Map();
+    (data || []).forEach(entry => {
+      if (!entry || !entry.name) return;
+      const baseKey = entry.name.replace(/\.[^.]+$/, '');
+      if (/^\d{4}-\d{2}$/.test(baseKey)) {
+        payslipFilesCache.set(baseKey, `${uid}/payslips/${entry.name}`);
+      }
+    });
+    payslipCacheLoaded = true;
+  } catch (e) {}
+}
+
+async function refreshPayslipBar(forceFetch = false) {
+  const bar = document.getElementById('payslip-attach-bar');
+  if (!bar) return;
+
+  await ensurePayslipCache(forceFetch);
+  const key = getActivePayslipKey();
+  const filePath = payslipFilesCache.get(key) || null;
+  const monthLabel = typeof MONTH_NAMES_SHORT !== 'undefined' && MONTH_NAMES_SHORT[activePayMonth]
+    ? MONTH_NAMES_SHORT[activePayMonth].replace('.', '').toUpperCase()
+    : '';
+
+  if (filePath) {
+    const ext = (filePath.split('.').pop() || '').toUpperCase();
+    bar.innerHTML = `
+      <button type="button" class="payslip-attach-btn is-attached" onclick="openAttachedPayslip()" ${payslipBusy ? 'disabled' : ''}>
+        ✓ FICHE DE PAIE ${escapeHtml(monthLabel)} (${escapeHtml(ext || 'FICHIER')})
+      </button>
+      <button type="button" class="payslip-icon-btn" onclick="triggerPayslipUpload()" title="Remplacer la fiche de paie" aria-label="Remplacer la fiche de paie" ${payslipBusy ? 'disabled' : ''}>↻</button>
+      <button type="button" class="payslip-icon-btn danger" onclick="deleteAttachedPayslip()" title="Supprimer la fiche de paie" aria-label="Supprimer la fiche de paie" ${payslipBusy ? 'disabled' : ''}>✕</button>
+    `;
+  } else {
+    bar.innerHTML = `
+      <button type="button" class="payslip-attach-btn" onclick="triggerPayslipUpload()" ${payslipBusy ? 'disabled' : ''}>
+        ${payslipBusy ? '⏳ ENVOI EN COURS...' : '+ AJOUTER MA FICHE DE PAIE (PDF / IMAGE)'}
+      </button>
+    `;
+  }
+}
+
+function triggerPayslipUpload() {
+  const inp = document.getElementById('payslip-file-input');
+  if (!inp || payslipBusy) return;
+  inp.value = '';
+  inp.click();
+}
+
+async function handlePayslipFileSelected(e) {
+  const file = e && e.target && e.target.files ? e.target.files[0] : null;
+  if (!file) return;
+  const uid = typeof getCurrentAuthUserId === 'function' ? getCurrentAuthUserId() : '';
+  if (!uid) {
+    showToast('Reconnecte-toi pour ajouter ta fiche de paie.', { type: 'error' });
+    return;
+  }
+  if (!navigator.onLine) {
+    showToast('Connexion requise pour envoyer la fiche de paie.', { type: 'warn' });
+    return;
+  }
+  if (file.size > 20 * 1024 * 1024) {
+    showToast('Fichier trop lourd (20 Mo max).', { type: 'error' });
+    return;
+  }
+
+  const rawExt = (file.name.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const ext = rawExt || (file.type === 'application/pdf' ? 'pdf' : 'png');
+  const key = getActivePayslipKey();
+  const targetPath = `${uid}/payslips/${key}.${ext}`;
+  const oldPath = payslipFilesCache.get(key) || null;
+
+  payslipBusy = true;
+  refreshPayslipBar();
+
+  try {
+    const { error } = await supabaseClient.storage
+      .from(PHOTO_BUCKET)
+      .upload(targetPath, file, {
+        contentType: file.type || (ext === 'pdf' ? 'application/pdf' : 'application/octet-stream'),
+        upsert: true
+      });
+    if (error) throw error;
+
+    if (oldPath && oldPath !== targetPath) {
+      supabaseClient.storage.from(PHOTO_BUCKET).remove([oldPath]).catch(() => {});
+    }
+
+    payslipFilesCache.set(key, targetPath);
+    if (typeof playSaveSuccessSound === 'function') playSaveSuccessSound();
+    showToast('Fiche de paie enregistrée !', { type: 'success' });
+  } catch (err) {
+    if (typeof playErrorSound === 'function') playErrorSound();
+    showToast('Erreur envoi fiche : ' + ((err && err.message) || 'réseau'), { type: 'error' });
+  } finally {
+    payslipBusy = false;
+    refreshPayslipBar();
+  }
+}
+
+async function openAttachedPayslip() {
+  const key = getActivePayslipKey();
+  const filePath = payslipFilesCache.get(key);
+  if (!filePath) return;
+  if (!navigator.onLine) {
+    showToast('Connexion requise pour ouvrir la fiche de paie.', { type: 'warn' });
+    return;
+  }
+  try {
+    const { data, error } = await supabaseClient.storage
+      .from(PHOTO_BUCKET)
+      .createSignedUrl(filePath, 3600);
+    if (error || !data || !data.signedUrl) throw (error || new Error('Lien indisponible'));
+    window.open(data.signedUrl, '_blank', 'noopener');
+  } catch (err) {
+    showToast('Impossible d\'ouvrir la fiche : ' + ((err && err.message) || 'erreur'), { type: 'error' });
+  }
+}
+
+async function deleteAttachedPayslip() {
+  const key = getActivePayslipKey();
+  const filePath = payslipFilesCache.get(key);
+  if (!filePath || payslipBusy) return;
+  if (!window.confirm('Supprimer la fiche de paie de ce mois ?')) return;
+
+  payslipBusy = true;
+  refreshPayslipBar();
+
+  try {
+    const { error } = await supabaseClient.storage.from(PHOTO_BUCKET).remove([filePath]);
+    if (error) throw error;
+    payslipFilesCache.delete(key);
+    if (typeof playDeleteSound === 'function') playDeleteSound();
+    showToast('Fiche de paie supprimée.', { type: 'info' });
+  } catch (err) {
+    if (typeof playErrorSound === 'function') playErrorSound();
+    showToast('Erreur suppression : ' + ((err && err.message) || 'réseau'), { type: 'error' });
+  } finally {
+    payslipBusy = false;
+    refreshPayslipBar();
+  }
+}
+
 // ==========================================
 // 8. DÉTECTEUR D'INCOHÉRENCES / DOUBLONS & COMPARATEUR DE PAIE
 // ==========================================

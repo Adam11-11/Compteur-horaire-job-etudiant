@@ -512,6 +512,9 @@ function renderApp(renderOpts = {}) {
   if (typeof runPayCheckComparison === 'function') {
     runPayCheckComparison();
   }
+  if (typeof refreshPayslipBar === 'function') {
+    refreshPayslipBar();
+  }
   if (typeof window.renderCalendarView === 'function') {
     window.renderCalendarView();
   }
