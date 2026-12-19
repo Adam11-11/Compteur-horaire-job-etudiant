@@ -18,7 +18,7 @@ const APP_SHELL = [
   './css/photos.css',
   './css/features.css?v=201',
   './css/pixel-polish.css?v=187',
-  './js/config.js?v=193',
+  './js/config.js?v=206',
   './js/audio.js',
   './js/utils.js?v=196',
   './js/animations.js?v=193',
